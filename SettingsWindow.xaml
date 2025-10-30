@@ -1,0 +1,22 @@
+<Window x:Class="FocusBubble.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Settings" Height="220" Width="420">
+    <Grid Margin="10">
+        <StackPanel>
+            <TextBlock Text="Settings" FontWeight="Bold" FontSize="16" Margin="0,0,0,8"/>
+            <StackPanel Orientation="Horizontal" Margin="0,6">
+                <TextBlock Text="Require admin for hosts blocking:" Width="220" VerticalAlignment="Center"/>
+                <CheckBox x:Name="AdminChk"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,6">
+                <TextBlock Text="Daily target (min):" Width="220" VerticalAlignment="Center"/>
+                <TextBox x:Name="DailyTargetBox" Width="80"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12">
+                <Button Width="90" Click="Ok_Click">OK</Button>
+                <Button Width="90" Click="Cancel_Click" Margin="8,0,0,0">Cancel</Button>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

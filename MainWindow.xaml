@@ -1,0 +1,98 @@
+<Window x:Class="FocusBubble.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Focus Bubble — Advanced (Dark)" Height="640" Width="1024" MinWidth="800">
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="3*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left controls -->
+        <StackPanel Grid.Column="0" Margin="8" VerticalAlignment="Top">
+            <TextBlock Text="Focus Bubble" FontSize="26" FontWeight="Bold" />
+            <TextBlock Text="Advanced: timer, app and website blocking, stats, and settings" Margin="0,6,0,12"/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,6">
+                <TextBlock Text="Session Name:" VerticalAlignment="Center" Width="110" />
+                <TextBox x:Name="SessionNameBox" Width="220" Text="Deep Work" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,6">
+                <TextBlock Text="Duration (min):" VerticalAlignment="Center" Width="110" />
+                <TextBox x:Name="DurationBox" Width="80" Text="50" />
+                <TextBlock Text="Break (min):" VerticalAlignment="Center" Margin="12,0,0,0" Width="80"/>
+                <TextBox x:Name="BreakBox" Width="60" Text="10"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,6">
+                <CheckBox x:Name="EnableAppBlockingChk" Content="Enable App Blocking" />
+                <CheckBox x:Name="EnableSiteBlockingChk" Content="Enable Website Blocking (hosts)" Margin="12,0,0,0"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,6">
+                <Button x:Name="StartBtn" Width="100" Click="StartBtn_Click">Start</Button>
+                <Button x:Name="PauseBtn" Width="100" Click="PauseBtn_Click" Margin="8,0,0,0" IsEnabled="False">Pause</Button>
+                <Button x:Name="StopBtn" Width="100" Click="StopBtn_Click" Margin="8,0,0,0" IsEnabled="False">Stop</Button>
+            </StackPanel>
+
+            <Separator Margin="0,12"/>
+
+            <TextBlock Text="Blacklist (apps) - process names (e.g., chrome.exe)" FontWeight="SemiBold"/>
+            <StackPanel Orientation="Horizontal" Margin="0,6">
+                <TextBox x:Name="ProcessBox" Width="220"/>
+                <Button Click="AddBlacklist_Click" Margin="8,0,0,0">Add</Button>
+            </StackPanel>
+            <ListBox x:Name="BlacklistList" Height="100" Margin="0,6"/>
+
+            <TextBlock Text="Website blacklist (domain only, e.g., facebook.com)" FontWeight="SemiBold"/>
+            <StackPanel Orientation="Horizontal" Margin="0,6">
+                <TextBox x:Name="SiteBox" Width="220"/>
+                <Button Click="AddSite_Click" Margin="8,0,0,0">Add</Button>
+            </StackPanel>
+            <ListBox x:Name="SiteList" Height="100" Margin="0,6"/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,6">
+                <Button Click="ExportCsv_Click">Export CSV</Button>
+                <Button Click="OpenSettings_Click" Margin="8,0,0,0">Settings</Button>
+                <Button Click="ClearHistory_Click" Margin="8,0,0,0">Clear History</Button>
+            </StackPanel>
+
+            <TextBlock x:Name="StatusText" Margin="0,12,0,0" Foreground="LightGray"/>
+        </StackPanel>
+
+        <!-- Right: stats and history -->
+        <StackPanel Grid.Column="1" Margin="12">
+            <TextBlock Text="Today's Progress" FontSize="18" FontWeight="Bold"/>
+            <ProgressBar x:Name="DayProgressBar" Height="24" Minimum="0" Maximum="100" Margin="0,8"/>
+            <TextBlock x:Name="DaySummary" Margin="0,6"/>
+            <Separator Margin="0,12"/>
+            <TextBlock Text="Session History" FontWeight="SemiBold"/>
+            <ListView x:Name="HistoryList" Height="320" Margin="0,6">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Name" Width="180" DisplayMemberBinding="{Binding Name}"/>
+                        <GridViewColumn Header="Start" Width="150" DisplayMemberBinding="{Binding StartTime}"/>
+                        <GridViewColumn Header="Duration" Width="90" DisplayMemberBinding="{Binding DurationMinutes}"/>
+                        <GridViewColumn Header="Blocked" Width="80" DisplayMemberBinding="{Binding BlockingEnabled}"/>
+                        <GridViewColumn Header="Notes" Width="120" DisplayMemberBinding="{Binding Notes}"/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+
+            <Separator Margin="0,12"/>
+            <TextBlock Text="Statistics" FontWeight="SemiBold"/>
+            <StackPanel Orientation="Horizontal" Margin="0,6">
+                <TextBlock Text="Total focused (min):" Width="160"/>
+                <TextBlock x:Name="TotalFocusedText"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,6">
+                <TextBlock Text="Sessions today:" Width="160"/>
+                <TextBlock x:Name="SessionsTodayText"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
